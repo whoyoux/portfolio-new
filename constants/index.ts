@@ -30,6 +30,9 @@ type Technologies =
 	| "Zod"
 	| "Swift"
 	| "SwiftUI"
+	| "AppKit"
+	| "ScreenCaptureKit"
+	| "AVFoundation"
 	| "Electron"
 	| "Vite"
 	| "SQLite"
@@ -40,8 +43,17 @@ type Technologies =
 	| "Hono"
 	| "Cloudflare Workers";
 
+export type ProjectCategory = "apps" | "web";
+
+export const PROJECT_CATEGORIES: { id: ProjectCategory; name: string }[] = [
+	{ id: "apps", name: "Desktop & mobile apps" },
+	{ id: "web", name: "Web apps" },
+];
+
 type Project = {
 	id: string;
+	/** Group on the home page, see `PROJECT_CATEGORIES`. */
+	category: ProjectCategory;
 	name: string;
 	slug: string;
 	/** One sentence; shown on the home page and used as the meta description. */
@@ -56,7 +68,25 @@ type Project = {
 
 export const PROJECTS: Project[] = [
 	{
+		id: "id_proj_snapped",
+		category: "apps",
+		name: "Snapped",
+		slug: "snapped",
+		tagline: "macOS screenshots and screen recordings, straight to your folder and clipboard.",
+		repo: "https://github.com/whoyoux/Snapped",
+		hero: "snapped/hero.webp",
+		technologies: [
+			"Swift",
+			"SwiftUI",
+			"AppKit",
+			"ScreenCaptureKit",
+			"AVFoundation",
+			"GitHub Actions",
+		],
+	},
+	{
 		id: "id_proj_plantcare",
+		category: "apps",
 		name: "PlantCare",
 		slug: "plantcare",
 		tagline: "iOS app that identifies plants from a photo and reminds you to water them.",
@@ -77,6 +107,7 @@ export const PROJECTS: Project[] = [
 	},
 	{
 		id: "id_proj_quick_ask",
+		category: "apps",
 		name: "Quick Ask",
 		slug: "quick-ask",
 		tagline: "Hold a key, ask out loud, get an AI answer in a small desktop window.",
@@ -95,6 +126,7 @@ export const PROJECTS: Project[] = [
 	},
 	{
 		id: "id_proj_wh_notes",
+		category: "apps",
 		name: "wh_notes",
 		slug: "wh-notes",
 		tagline: "Private desktop notes that never leave your computer.",
@@ -113,6 +145,7 @@ export const PROJECTS: Project[] = [
 	},
 	{
 		id: "id_proj_awake",
+		category: "apps",
 		name: "Awake",
 		slug: "awake",
 		tagline: "macOS menu bar app that keeps your Mac and its display awake.",
@@ -122,6 +155,7 @@ export const PROJECTS: Project[] = [
 	},
 	{
 		id: "id_proj_1",
+		category: "web",
 		name: "AI Generator",
 		slug: "ai-generator",
 		tagline: "Images and voice-overs from a text prompt, paid with credits.",
@@ -140,6 +174,7 @@ export const PROJECTS: Project[] = [
 	},
 	{
 		id: "id_proj_3",
+		category: "web",
 		name: "Ecommerce",
 		slug: "ecommerce",
 		tagline: "Online shop with cart, Stripe checkout, orders and an admin panel.",
@@ -157,6 +192,7 @@ export const PROJECTS: Project[] = [
 	},
 	{
 		id: "id_proj_4",
+		category: "web",
 		name: "PureMinecraft",
 		slug: "pureminecraft",
 		tagline: "Paid whitelist for a Minecraft server, checked live by the server itself.",
@@ -174,6 +210,7 @@ export const PROJECTS: Project[] = [
 	},
 	{
 		id: "id_proj_6",
+		category: "web",
 		name: "SnapCal",
 		slug: "snapcal",
 		tagline: "Calories and macros from a photo of your meal.",

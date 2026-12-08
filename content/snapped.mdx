@@ -1,0 +1,19 @@
+A lightweight macOS menu bar app that replaces the built-in screenshot tool. Written in Swift 6 with SwiftUI and AppKit, with no third-party dependencies.
+
+Press a shortcut or click the menu bar icon, pick full screen, a window or an area, and the screenshot or recording lands in your folder and on the clipboard right away – no floating thumbnail, no files on the desktop. Every capture is also kept in a history window.
+
+Screenshots are taken with `screencapture` and saved as JPEG; the clipboard gets a lossless PNG. Recordings use ScreenCaptureKit and are re-encoded to H.264 with AVFoundation on the Mac's hardware video engine – about 3× smaller and visually identical (SSIM 0.997). Mouse clicks are drawn into the recording by a transparent overlay window that is the only one of the app's windows let into the capture. The whole app is 4 MB, uses 12 MB of memory and no CPU while idle.
+
+## Features
+- Screenshots and recordings of the full screen, a window or a selected area
+- Saved to a chosen folder and copied to the clipboard automatically
+- Floating capture toolbar like the macOS Screenshot app
+- ⌘⇧3/4/5 mapped to any action – the Print Screen key works too
+- Mouse clicks highlighted in recordings, system audio and microphone
+- Progress indicator in a screen corner while saving and compressing
+- Updates itself from GitHub Releases after checking the code signature
+- Signed with a Developer ID, notarized by Apple, released from GitHub Actions
+
+## Screenshots
+![Settings – General](snapped/settings.webp)
+![Settings – Recording](snapped/recording.webp)

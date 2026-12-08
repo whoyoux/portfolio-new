@@ -23,7 +23,7 @@ Node version is pinned in `.nvmrc`.
 
 ## Content
 
-- `constants/index.ts` – projects list (name, slug, tagline, hero image, tech stack, repo and
+- `constants/index.ts` – projects list (category, name, slug, tagline, hero image, tech stack, repo and
   optional live URL), links, packages, birth date. The tagline is shown on the home page, under
   the project title and as the page's meta description.
 - `content/<slug>.mdx` – project page body: a short intro, `## Features`, optionally
