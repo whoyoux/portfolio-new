@@ -1,0 +1,15 @@
+A very light macOS menu bar app that shows live CPU, GPU, RAM, SSD, network, temperature, power and battery readings. Written in Swift 6 with AppKit and SwiftUI, with no third-party dependencies.
+
+Each reading is its own menu bar item. Click one to open a panel with a chart, details and the processes that use the most CPU, GPU, memory or disk – and quit a process from there.
+
+The numbers come straight from the system: Mach host statistics, the IOKit registry, the SMC and the temperature sensors. With four readings refreshed every 3 seconds on an M1 MacBook Air, the app uses 0.07% of one CPU core and 14 MB of memory.
+
+## Features
+- Eight readings that can be turned on, off and reordered
+- A panel with a chart, details and top processes
+- Two styles: a small label over the value, or an icon next to it
+- Colors when a value needs attention, at levels you choose
+- Optional notifications for a busy CPU, a full disk, heat or a low battery
+- Eco mode with fewer updates on battery and in Low Power Mode
+- No network requests, analytics or accounts
+- Signed with a Developer ID, notarized by Apple, released from GitHub Actions

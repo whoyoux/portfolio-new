@@ -32,20 +32,24 @@ type Technologies =
 	| "SwiftUI"
 	| "AppKit"
 	| "ScreenCaptureKit"
+	| "IOKit"
 	| "AVFoundation"
+	| "Rust"
+	| "GPUI"
 	| "Electron"
+	| "Effect"
 	| "Vite"
 	| "SQLite"
-	| "Tiptap"
 	| "OpenRouter"
 	| "Expo"
 	| "React Native"
 	| "Hono"
 	| "Cloudflare Workers";
 
-export type ProjectCategory = "apps" | "web";
+export type ProjectCategory = "macos" | "apps" | "web";
 
 export const PROJECT_CATEGORIES: { id: ProjectCategory; name: string }[] = [
+	{ id: "macos", name: "macOS utility apps" },
 	{ id: "apps", name: "Desktop & mobile apps" },
 	{ id: "web", name: "Web apps" },
 ];
@@ -68,8 +72,38 @@ type Project = {
 
 export const PROJECTS: Project[] = [
 	{
+		id: "id_proj_better_files",
+		category: "macos",
+		name: "Better Files",
+		slug: "better-files",
+		tagline: "Native macOS file browser with tabs, two panes, previews and a file converter.",
+		repo: "https://github.com/whoyoux/better-files",
+		hero: "better-files/hero.webp",
+		technologies: ["Rust", "GPUI", "GitHub Actions"],
+	},
+	{
+		id: "id_proj_better_tabs",
+		category: "macos",
+		name: "Better Tabs",
+		slug: "better-tabs",
+		tagline: "⌘Tab for macOS that shows every window, like Alt+Tab on Windows.",
+		repo: "https://github.com/whoyoux/better-tabs",
+		hero: "better-tabs/hero.webp",
+		technologies: ["Swift", "SwiftUI", "AppKit", "ScreenCaptureKit", "GitHub Actions"],
+	},
+	{
+		id: "id_proj_better_stats",
+		category: "macos",
+		name: "Better Stats",
+		slug: "better-stats",
+		tagline: "Very light macOS menu bar app with live CPU, GPU, RAM, SSD, network and battery readings.",
+		repo: "https://github.com/whoyoux/better-stats",
+		hero: "better-stats/hero.webp",
+		technologies: ["Swift", "SwiftUI", "AppKit", "IOKit", "GitHub Actions"],
+	},
+	{
 		id: "id_proj_snapped",
-		category: "apps",
+		category: "macos",
 		name: "Snapped",
 		slug: "snapped",
 		tagline: "macOS screenshots and screen recordings, straight to your folder and clipboard.",
@@ -82,6 +116,34 @@ export const PROJECTS: Project[] = [
 			"ScreenCaptureKit",
 			"AVFoundation",
 			"GitHub Actions",
+		],
+	},
+	{
+		id: "id_proj_awake",
+		category: "macos",
+		name: "Awake",
+		slug: "awake",
+		tagline: "macOS menu bar app that keeps your Mac and its display awake.",
+		repo: "https://github.com/whoyoux/awake",
+		hero: "awake/hero.webp",
+		technologies: ["Swift", "SwiftUI"],
+	},
+	{
+		id: "id_proj_better_code",
+		category: "apps",
+		name: "Better Code",
+		slug: "better-code",
+		tagline: "Desktop app that runs the coding agents on your machine behind one interface.",
+		repo: "https://github.com/whoyoux/better-code",
+		hero: "better-code/hero.webp",
+		technologies: [
+			"Electron",
+			"React",
+			"TypeScript",
+			"Effect",
+			"Vite",
+			"TailwindCSS",
+			"SQLite",
 		],
 	},
 	{
@@ -123,35 +185,6 @@ export const PROJECTS: Project[] = [
 			"SQLite",
 			"OpenRouter",
 		],
-	},
-	{
-		id: "id_proj_wh_notes",
-		category: "apps",
-		name: "wh_notes",
-		slug: "wh-notes",
-		tagline: "Private desktop notes that never leave your computer.",
-		repo: "https://github.com/whoyoux/wh_notes",
-		hero: "wh-notes/hero.webp",
-		technologies: [
-			"Electron",
-			"React",
-			"TypeScript",
-			"Vite",
-			"TailwindCSS",
-			"shadcn-ui",
-			"SQLite",
-			"Tiptap",
-		],
-	},
-	{
-		id: "id_proj_awake",
-		category: "apps",
-		name: "Awake",
-		slug: "awake",
-		tagline: "macOS menu bar app that keeps your Mac and its display awake.",
-		repo: "https://github.com/whoyoux/awake",
-		hero: "awake/hero.webp",
-		technologies: ["Swift", "SwiftUI"],
 	},
 	{
 		id: "id_proj_1",
