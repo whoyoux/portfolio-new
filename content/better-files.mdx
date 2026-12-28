@@ -1,0 +1,15 @@
+A native file browser for Apple Silicon Macs, written in Rust with GPUI, the GPU-accelerated UI framework from the Zed editor.
+
+One window holds tabs with their own history and filters, two panes side by side, visible file extensions, an editable path and a filter for the open folder. Space previews images, code, text and PDF pages, ⌘P jumps to a recent or favorite folder, and folders refresh by themselves when another app changes them.
+
+Folders are scanned in the background and only the visible rows are drawn. On an M1 MacBook Air the first 128 entries of a folder with 100,000 files are ready in about 0.6 ms, and the full sorted list in about 0.34 s.
+
+## Features
+- Tabs and two panes, with drag and drop between tabs, folders, the sidebar and other apps
+- Search by name or inside files, below the open folder
+- Photos converted to JPG, WebP or PNG, videos to MP4, WebM, GIF or sound alone
+- Batch rename with a preview of every new name, and undo for the last 50 actions
+- ZIP packing and unpacking, folder sizes, list and grid views with thumbnails
+- Git status next to changed files, and the branch in the status bar
+- Custom keyboard shortcuts, light and dark themes, English and Polish interface
+- Signed with a Developer ID, notarized by Apple, released from GitHub Actions

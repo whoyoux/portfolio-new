@@ -1,0 +1,14 @@
+⌘Tab for macOS that works like Alt+Tab on Windows: it shows every window, not just every app. Two editor windows are two tiles, and you go straight to the one you want. Written in Swift 6 with AppKit and SwiftUI, with no third-party dependencies.
+
+The last used window comes first, so a quick ⌘Tab goes back and forth between two windows, also of the same app. While ⌘ is held, the arrows and the mouse select a window, W closes it and Q quits its app.
+
+The app learns about windows when they open, close or change, so nothing runs on a timer and there is nothing to look up when you press ⌘Tab. On an M1 MacBook Air it uses at most 0.05% of one core with the switcher closed and 17–20 MB of memory, and switching usually takes 5–17 ms. Keys are read only while ⌘ is held, so normal typing never passes through it.
+
+## Features
+- Every window as its own tile, with its title
+- Minimized and full-screen windows, other Spaces and hidden apps, each can be turned off
+- Window contents instead of icons, if you want them
+- ⌥Tab instead of ⌘Tab, to keep the system switcher
+- Launch at login
+- No network requests, analytics or accounts
+- Signed with a Developer ID, notarized by Apple, released from GitHub Actions
